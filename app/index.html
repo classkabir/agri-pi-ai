@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHEATPI Agro</title>
+<style>
+body{margin:0;background:#101c17;color:white;font-family:Tahoma,sans-serif}
+header{background:#183c2a;padding:20px}
+h1{color:#91e69d}
+main{padding:15px}
+.card{background:#1b3025;padding:20px;margin:14px 0;border-radius:14px}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:0;border-radius:8px;font-size:15px}
+button{background:#91e69d;color:#102016;font-weight:bold}
+.orchard{background:#294638;padding:12px;margin:10px 0;border-radius:8px}
+.delete{background:#a83d3d;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>🌾 WHEATPI Agro</h1>
+<p>دستیار هوشمند کشاورزی</p>
+<select id="language">
+<option value="fa">فارسی</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🌿 بانک درختان و محصولات</h2>
+<input id="cropSearch" placeholder="جست‌وجوی محصول یا نام انگلیسی">
+<select id="cropCategory">
+<option value="all">همه محصولات</option>
+<option value="fruit_trees">درختان میوه</option>
+<option value="field_crops">محصولات زراعی</option>
+</select>
+<div id="cropSection">در حال بارگذاری محصولات...</div>
+</div>
+
+
+<div class="card">
+<h2>📊 داشبورد مدیریتی</h2>
+<div id="dashboard">در حال محاسبه...</div>
+</div>
+
+<div class="card">
+<h2>🌳 ثبت باغ یا مزرعه</h2>
+<form id="orchardForm">
+<input id="name" placeholder="نام باغ یا مزرعه" required>
+<input id="location" placeholder="موقعیت مکانی">
+<input id="area" type="number" placeholder="مساحت (متر مربع)">
+<input id="trees" type="number" placeholder="تعداد درخت یا بوته">
+<select id="product">
+<option value="سیب">سیب</option>
+<option value="گندم">گندم</option>
+<option value="آفتابگردان">آفتابگردان</option>
+<option value="بادام">بادام</option>
+<option value="انگور">انگور</option>
+<option value="انجیر">انجیر</option>
+<option value="سایر">سایر</option>
+</select>
+<textarea id="notes" placeholder="توضیحات"></textarea>
+<button type="submit">ثبت اطلاعات</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📋 باغ‌ها و مزارع ثبت‌شده</h2>
+<div id="orchardList">هنوز اطلاعاتی ثبت نشده است.</div>
+</div>
+
+<div class="card">
+<h2>🧑‍🌾 دفتر عملیات کشاورزی</h2>
+<form id="operationForm">
+<label>انتخاب باغ یا مزرعه</label>
+<select id="operationOrchard" required></select>
+
+<label>نوع عملیات</label>
+<select id="operationType">
+<option value="آبیاری">💧 آبیاری</option>
+<option value="کوددهی">🌱 کوددهی</option>
+<option value="سم‌پاشی">🧪 سم‌پاشی</option>
+</select>
+
+<label>تاریخ</label>
+<input id="operationDate" type="date" required>
+
+<label>مقدار یا میزان مصرف</label>
+<input id="operationAmount" placeholder="مثلاً ۵۰۰ لیتر یا ۲ کیلوگرم">
+
+<label>توضیحات</label>
+<textarea id="operationNotes" placeholder="توضیحات عملیات"></textarea>
+
+<button type="submit">ثبت عملیات</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📚 سوابق عملیات</h2>
+<div id="operationList">هنوز عملیاتی ثبت نشده است.</div>
+</div>
+
+<p id="status">وضعیت: آماده</p>
+
+<div class="card">
+<h2>🍑 بانک ارقام و گونه‌ها</h2>
+<label>انتخاب محصول</label>
+<select id="varietyCrop"></select>
+<input id="varietySearch" placeholder="جست‌وجوی رقم">
+<div id="varietyList">در حال بارگذاری ارقام...</div>
+<hr>
+<h3>➕ افزودن رقم جدید</h3>
+<input id="varietyNew" placeholder="نام رقم جدید">
+<button type="button" id="varietyAdd">ثبت رقم جدید</button>
+</div>
+
+
+<div class="card">
+<h2>📘 پرونده فنی محصولات</h2>
+
+<label>انتخاب محصول</label>
+<select id="profileCrop"></select>
+
+<form id="profileForm">
+<input id="profileVariety" placeholder="رقم محصول">
+<input id="profileDate" type="date" placeholder="تاریخ کاشت یا احداث">
+
+<textarea id="profileSoil" placeholder="نوع و وضعیت خاک"></textarea>
+<textarea id="profileIrrigation" placeholder="روش و برنامه آبیاری"></textarea>
+<textarea id="profileFertilizer" placeholder="برنامه کوددهی"></textarea>
+<textarea id="profilePests" placeholder="آفات و بیماری‌ها"></textarea>
+<textarea id="profileHarvest" placeholder="زمان و اطلاعات برداشت"></textarea>
+<textarea id="profileNotes" placeholder="توضیحات تکمیلی"></textarea>
+
+<button type="submit">ذخیره پرونده محصول</button>
+</form>
+
+<p id="profileStatus">در حال بارگذاری...</p>
+</div>
+
+
+<div class="card">
+<h2>🔬 آزمایشگاه تشخیص بیماری گیاه</h2>
+
+<form id="diseaseForm">
+<label>محصول</label>
+<select id="diseaseCrop">
+<option>سیب</option>
+<option>گندم</option>
+<option>آفتابگردان</option>
+<option>انگور</option>
+<option>بادام</option>
+<option>گردو</option>
+<option>سایر</option>
+</select>
+
+<label>قسمت گیاه</label>
+<select id="diseasePart">
+<option>برگ</option>
+<option>میوه</option>
+<option>تنه و شاخه</option>
+<option>ریشه</option>
+<option>گل</option>
+<option>بوته کامل</option>
+</select>
+
+<label>تاریخ مشاهده</label>
+<input id="diseaseDate" type="date" required>
+
+<label>عکس گیاه</label>
+<input id="diseaseImage" type="file" accept="image/*" capture="environment" required>
+
+<div id="diseasePreview"></div>
+
+<label>علائم مشاهده‌شده</label>
+<textarea id="diseaseSymptoms" placeholder="مثلاً لکه‌های قهوه‌ای روی برگ، زردی، پیچیدگی برگ..." required></textarea>
+
+<button type="submit">ثبت پرونده عکس</button>
+</form>
+
+<p id="diseaseStatus">آماده دریافت عکس</p>
+</div>
+
+<div class="card">
+<h2>📷 پرونده‌های ثبت‌شده</h2>
+<div id="diseaseList">در حال بارگذاری...</div>
+</div>
+
+</main>
+
+<script>
+const form = document.getElementById("orchardForm");
+const list = document.getElementById("orchardList");
+const statusBox = document.getElementById("status");
+
+function getOrchards(){
+  try { return JSON.parse(localStorage.getItem("wheatpi_orchards") || "[]"); }
+  catch(e) { return []; }
+}
+
+function render(){
+  const data = getOrchards();
+  list.innerHTML = "";
+  if(data.length === 0){
+    list.textContent = "هنوز اطلاعاتی ثبت نشده است.";
+    return;
+  }
+  data.forEach((o,index)=>{
+    const card = document.createElement("div");
+    card.className = "orchard";
+    const title = document.createElement("h3");
+    title.textContent = "🌱 " + o.name;
+    const details = document.createElement("p");
+    details.textContent = "موقعیت: " + o.location + " | محصول: " + o.product +
+      " | مساحت: " + o.area + " متر | تعداد: " + o.trees;
+    const notes = document.createElement("p");
+    notes.textContent = o.notes || "";
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "حذف";
+    del.type = "button";
+    del.addEventListener("click",()=>{
+      const items = getOrchards();
+      items.splice(index,1);
+      localStorage.setItem("wheatpi_orchards",JSON.stringify(items));
+      render();
+    });
+    card.append(title,details,notes,del);
+    list.appendChild(card);
+  });
+}
+
+form.addEventListener("submit",function(event){
+  event.preventDefault();
+  const item = {
+    name: document.getElementById("name").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    area: document.getElementById("area").value,
+    trees: document.getElementById("trees").value,
+    product: document.getElementById("product").value,
+    notes: document.getElementById("notes").value.trim()
+  };
+  if(!item.name){
+    statusBox.textContent = "نام باغ را وارد کن.";
+    return;
+  }
+  try{
+    const data = getOrchards();
+    data.push(item);
+    localStorage.setItem("wheatpi_orchards",JSON.stringify(data));
+    form.reset();
+    render();
+    statusBox.textContent = "اطلاعات با موفقیت ثبت شد.";
+  }catch(error){
+    statusBox.textContent = "خطا در ذخیره اطلاعات: " + error.message;
+  }
+});
+
+render();
+statusBox.textContent = "وضعیت: برنامه فعال است";
+</script>
+<script src="js/operations.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/crops.js"></script>
+<script src="js/varieties.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/disease.js"></script>
+</body>
+</html>
