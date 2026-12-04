@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرونده تخصصی محصول | WHEATPI Agro</title>
+<style>
+body{margin:0;background:#101c17;color:white;font-family:Tahoma,sans-serif}
+header{background:#183c2a;padding:18px}
+h1{color:#91e69d}
+main{padding:15px}
+.card{background:#1b3025;padding:18px;margin:14px 0;border-radius:14px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#91e69d;color:#102016;font-size:16px;font-weight:bold}
+p{line-height:2}
+</style>
+</head>
+<body>
+<header>
+<h1>🌾 WHEATPI Agro</h1>
+<p>پرونده تخصصی محصولات کشاورزی</p>
+</header>
+<main>
+<button onclick="history.back()">← بازگشت به بانک محصولات</button>
+<div class="card">
+<h2 id="cropName">در حال بارگذاری...</h2>
+<p id="cropEnglish"></p>
+<p id="cropCategory"></p>
+</div>
+<div class="card"><h3>🌱 معرفی محصول</h3><p>اطلاعات معرفی و ویژگی‌های محصول در این بخش قرار می‌گیرد.</p></div>
+<div class="card"><h3>🌍 خاک و شرایط اقلیمی</h3><p>نیازهای خاک، دما و شرایط مناسب کشت.</p></div>
+<div class="card"><h3>💧 آبیاری و تغذیه</h3><p>برنامه آبیاری و اصول تغذیه محصول.</p></div>
+<div class="card"><h3>🔬 آفات و بیماری‌ها</h3><p>شناسایی و مدیریت آفات و بیماری‌های مهم.</p></div>
+<div class="card"><h3>📅 تقویم کشاورزی</h3><p>زمان‌بندی عملیات کاشت، داشت و برداشت.</p></div>
+</main>
+<script>
+async function loadCrop(){
+  const id = new URLSearchParams(location.search).get("id");
+  const response = await fetch("data/crops.json");
+  const data = await response.json();
+  const all = [...data.fruit_trees,...data.field_crops];
+  const crop = all.find(item => item.id === id);
+
+  if(!crop){
+    document.getElementById("cropName").textContent = "محصول پیدا نشد";
+    return;
+  }
+
+  document.title = crop.name + " | WHEATPI Agro";
+  document.getElementById("cropName").textContent = "🌱 " + crop.name;
+  document.getElementById("cropEnglish").textContent = crop.english;
+  document.getElementById("cropCategory").textContent = crop.category;
+}
+loadCrop();
+</script>
+</body>
+</html>
